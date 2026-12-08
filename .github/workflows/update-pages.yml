@@ -4,8 +4,8 @@ on:
   push:
   workflow_dispatch:
   schedule:
-    # 20:17 in Japan (JST).
-    - cron: "17 11 * * *"
+    # 03:17 UTC is 12:17 in Japan (JST).
+    - cron: "17 3 * * *"
 
 concurrency:
   group: comic-pages
