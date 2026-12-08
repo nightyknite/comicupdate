@@ -1,0 +1,509 @@
+[
+  {
+    "id": "jump",
+    "name": "少年ジャンプ＋",
+    "publisher": "集英社",
+    "label": "ジャンプ",
+    "home": "https://shonenjumpplus.com/",
+    "url": "https://shonenjumpplus.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "youngjump",
+    "name": "となりのヤングジャンプ",
+    "publisher": "集英社",
+    "label": "となヤン",
+    "home": "https://tonarinoyj.jp/",
+    "url": "https://tonarinoyj.jp/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "days",
+    "name": "コミックDAYS",
+    "publisher": "講談社",
+    "label": "DAYS",
+    "home": "https://comic-days.com/",
+    "url": "https://comic-days.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "sunday",
+    "name": "サンデーうぇぶり",
+    "publisher": "小学館",
+    "label": "サンデー",
+    "home": "https://www.sunday-webry.com/",
+    "url": "https://www.sunday-webry.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "kurage",
+    "name": "くらげバンチ",
+    "publisher": "新潮社",
+    "label": "くらげ",
+    "home": "https://kuragebunch.com/",
+    "url": "https://kuragebunch.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "gardo",
+    "name": "コミックガルド",
+    "publisher": "オーバーラップ・プラス",
+    "label": "ガルド",
+    "home": "https://comic-gardo.com/",
+    "url": "https://comic-gardo.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "zenon",
+    "name": "ゼノンプラス",
+    "publisher": "コアミックス",
+    "label": "ゼノン",
+    "home": "https://comic-zenon.com/",
+    "url": "https://comic-zenon.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "magcomi",
+    "name": "MAGCOMI",
+    "publisher": "マッグガーデン",
+    "label": "MAG",
+    "home": "https://magcomi.com/",
+    "url": "https://magcomi.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "earthstar",
+    "name": "コミック アース・スター",
+    "publisher": "アース・スター エンターテイメント",
+    "label": "EARTH",
+    "home": "https://comic-earthstar.com/",
+    "url": "https://comic-earthstar.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "action",
+    "name": "webアクション",
+    "publisher": "双葉社",
+    "label": "ACTION",
+    "home": "https://comic-action.com/",
+    "url": "https://comic-action.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "border",
+    "name": "コミックボーダー",
+    "publisher": "リイド社",
+    "label": "BORDER",
+    "home": "https://comicborder.com/",
+    "url": "https://comicborder.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "trail",
+    "name": "コミックトレイル",
+    "publisher": "芳文社",
+    "label": "TRAIL",
+    "home": "https://comic-trail.com/",
+    "url": "https://comic-trail.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "mangatime",
+    "name": "まんがタイムSquare",
+    "publisher": "芳文社",
+    "label": "Square",
+    "home": "https://mangatime-square.com/",
+    "url": "https://mangatime-square.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "feel",
+    "name": "FEEL web",
+    "publisher": "祥伝社",
+    "label": "FEEL",
+    "home": "https://feelweb.jp/",
+    "url": "https://feelweb.jp/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "ogyaaa",
+    "name": "COMIC OGYAAA!!",
+    "publisher": "ホーム社",
+    "label": "OGYAAA",
+    "home": "https://comic-ogyaaa.com/",
+    "url": "https://comic-ogyaaa.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "ourfeel",
+    "name": "OUR FEEL",
+    "publisher": "シュークリーム",
+    "label": "OUR",
+    "home": "https://ourfeel.jp/",
+    "url": "https://ourfeel.jp/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "seasons",
+    "name": "Seasons",
+    "publisher": "文藝春秋",
+    "label": "Seasons",
+    "home": "https://comic-seasons.com/",
+    "url": "https://comic-seasons.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "ichicomi",
+    "name": "一迅プラス",
+    "publisher": "一迅社",
+    "label": "一迅",
+    "home": "https://ichicomi.com/",
+    "url": "https://ichicomi.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "yours",
+    "name": "COMIC Y-OURS",
+    "publisher": "少年画報社",
+    "label": "Y-OURS",
+    "home": "https://comic-y-ours.com/",
+    "url": "https://comic-y-ours.com/rss",
+    "adapter": "rss"
+  },
+  {
+    "id": "championcross",
+    "name": "チャンピオンクロス",
+    "publisher": "秋田書店",
+    "label": "クロス",
+    "home": "https://championcross.jp/",
+    "url": "https://championcross.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "youngchampion",
+    "name": "ヤンチャンWeb",
+    "publisher": "秋田書店",
+    "label": "ヤンチャン",
+    "home": "https://youngchampion.jp/",
+    "url": "https://youngchampion.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "younganimal",
+    "name": "ヤングアニマルWeb",
+    "publisher": "白泉社",
+    "label": "アニマル",
+    "home": "https://younganimal.com/",
+    "url": "https://younganimal.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "hanayume",
+    "name": "花とゆめ＋",
+    "publisher": "白泉社",
+    "label": "花ゆめ",
+    "home": "https://hanayume.com/",
+    "url": "https://hanayume.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "takecomic",
+    "name": "竹コミ！",
+    "publisher": "竹書房",
+    "label": "竹コミ",
+    "home": "https://takecomic.jp/",
+    "url": "https://takecomic.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "mangaspa",
+    "name": "マンガSPA!",
+    "publisher": "扶桑社",
+    "label": "SPA!",
+    "home": "https://mangaspa.nikkan-spa.jp/",
+    "url": "https://mangaspa.nikkan-spa.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "kimicomi",
+    "name": "キミコミ",
+    "publisher": "キルタイムコミュニケーション",
+    "label": "キミコミ",
+    "home": "https://kimicomi.com/",
+    "url": "https://kimicomi.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "zegra",
+    "name": "マンガゼグラ",
+    "publisher": "スターツ出版",
+    "label": "ゼグラ",
+    "home": "https://manga-zegra.com/",
+    "url": "https://manga-zegra.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "comirela",
+    "name": "コミリラ",
+    "publisher": "スターツ出版",
+    "label": "コミリラ",
+    "home": "https://comirela.com/",
+    "url": "https://comirela.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "growl",
+    "name": "コミックグロウル",
+    "publisher": "ブシロードワークス",
+    "label": "GROWL",
+    "home": "https://comic-growl.com/",
+    "url": "https://comic-growl.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "pashneo",
+    "name": "コミックPASH! neo",
+    "publisher": "主婦と生活社",
+    "label": "PASH!",
+    "home": "https://comicpash.jp/",
+    "url": "https://comicpash.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "comicride",
+    "name": "ライコミ",
+    "publisher": "マイクロマガジン社",
+    "label": "ライコミ",
+    "home": "https://comicride.jp/",
+    "url": "https://comicride.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "mangabang",
+    "name": "マンガBANGコミックス",
+    "publisher": "Amazia",
+    "label": "BANG",
+    "home": "https://comics.manga-bang.com/",
+    "url": "https://comics.manga-bang.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "heros",
+    "name": "HERO’S Web",
+    "publisher": "ヒーローズ",
+    "label": "HERO’S",
+    "home": "https://heros-web.com/",
+    "url": "https://heros-web.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "namicomic",
+    "name": "なみコミ",
+    "publisher": "ウェイブ",
+    "label": "なみコミ",
+    "home": "https://namicomic.jp/",
+    "url": "https://namicomic.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "bibibi",
+    "name": "ビビビコミック",
+    "publisher": "ツインエンジン",
+    "label": "ビビビ",
+    "home": "https://bibibi-comic.com/",
+    "url": "https://bibibi-comic.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "room",
+    "name": "COMIC ROOM BASE",
+    "publisher": "コミックルーム",
+    "label": "ROOM",
+    "home": "https://comic-room-base.com/",
+    "url": "https://comic-room-base.com/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "mangabu",
+    "name": "MANGABU!",
+    "publisher": "ファムエンタテイメント",
+    "label": "マンガ部",
+    "home": "https://mangabu.jp/",
+    "url": "https://mangabu.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "rimacomi",
+    "name": "リマコミ＋",
+    "publisher": "集英社",
+    "label": "リマコミ",
+    "home": "https://rimacomiplus.jp/",
+    "url": "https://rimacomiplus.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "ryulive",
+    "name": "COMICリュウライブ",
+    "publisher": "徳間書店",
+    "label": "リュウ",
+    "home": "https://comic-ryu.jp/",
+    "url": "https://comic-ryu.jp/",
+    "adapter": "comichi"
+  },
+  {
+    "id": "bigcomics",
+    "name": "ビッコミ",
+    "publisher": "小学館",
+    "label": "ビッコミ",
+    "home": "https://bigcomics.jp/",
+    "url": "https://bigcomics.jp/",
+    "adapter": "bigcomics"
+  },
+  {
+    "id": "kadokomi",
+    "name": "カドコミ",
+    "publisher": "KADOKAWA",
+    "label": "カドコミ",
+    "home": "https://comic-walker.com/",
+    "url": "https://comic-walker.com/new",
+    "adapter": "kadokomi"
+  },
+  {
+    "id": "magapoke",
+    "name": "マガポケ",
+    "publisher": "講談社",
+    "label": "マガポケ",
+    "home": "https://pocket.shonenmagazine.com/",
+    "url": "https://pocket.shonenmagazine.com/",
+    "adapter": "magapoke"
+  },
+  {
+    "id": "corona",
+    "name": "コロナEX",
+    "publisher": "TOブックス",
+    "label": "コロナ",
+    "home": "https://to-corona-ex.com/",
+    "url": "https://to-corona-ex.com/",
+    "adapter": "corona"
+  },
+  {
+    "id": "gangan",
+    "name": "ガンガンONLINE",
+    "publisher": "スクウェア・エニックス",
+    "label": "ガンガン",
+    "home": "https://www.ganganonline.com/",
+    "url": "https://www.ganganonline.com/",
+    "adapter": "gangan"
+  },
+  {
+    "id": "bunch",
+    "name": "コミックバンチKai",
+    "publisher": "新潮社",
+    "label": "バンチ",
+    "home": "https://comicbunch-kai.com/",
+    "url": "https://comicbunch-kai.com/",
+    "adapter": "bunch",
+    "link_hosts": [
+      "kuragebunch.com"
+    ]
+  },
+  {
+    "id": "sofa",
+    "name": "&Sofa",
+    "publisher": "講談社",
+    "label": "&Sofa",
+    "home": "https://andsofa.com/",
+    "url": "https://andsofa.com/",
+    "adapter": "sofa",
+    "link_hosts": [
+      "comic-days.com"
+    ]
+  },
+  {
+    "id": "morning",
+    "name": "モーニング・ツー",
+    "publisher": "講談社",
+    "label": "モーツー",
+    "home": "https://morningtwo.com/",
+    "url": "https://morningtwo.com/",
+    "adapter": "morning",
+    "link_hosts": [
+      "comic-days.com"
+    ]
+  },
+  {
+    "id": "firecross",
+    "name": "ファイアCROSS",
+    "publisher": "ホビージャパン",
+    "label": "FIRE",
+    "home": "https://firecross.jp/ebook",
+    "url": "https://firecross.jp/ebook",
+    "adapter": "firecross"
+  },
+  {
+    "id": "nico",
+    "name": "ニコニコ漫画",
+    "publisher": "ブックウォーカー",
+    "label": "ニコニコ",
+    "home": "https://manga.nicovideo.jp/",
+    "url": "https://manga.nicovideo.jp/rss/manga/official/nicomanga",
+    "adapter": "nico_rss"
+  },
+  {
+    "id": "alphapolis",
+    "name": "アルファポリス",
+    "publisher": "アルファポリス",
+    "label": "アルファ",
+    "home": "https://www.alphapolis.co.jp/manga/official",
+    "url": "https://www.alphapolis.co.jp/manga/official",
+    "adapter": "alphapolis"
+  },
+  {
+    "id": "souffle",
+    "name": "Souffle",
+    "publisher": "秋田書店",
+    "label": "Souffle",
+    "home": "https://souffle.life/",
+    "url": "https://souffle.life/",
+    "adapter": "souffle"
+  },
+  {
+    "id": "yanmaga",
+    "name": "ヤンマガWeb",
+    "publisher": "講談社",
+    "label": "ヤンマガ",
+    "home": "https://yanmaga.jp/",
+    "url": "https://yanmaga.jp/",
+    "adapter": "yanmaga"
+  },
+  {
+    "id": "nova",
+    "name": "コミックノヴァ",
+    "publisher": "一二三書房",
+    "label": "ノヴァ",
+    "home": "https://www.123hon.com/nova/",
+    "url": "https://www.123hon.com/nova/",
+    "adapter": "hifumi"
+  },
+  {
+    "id": "polca",
+    "name": "コミックポルカ",
+    "publisher": "一二三書房",
+    "label": "ポルカ",
+    "home": "https://www.123hon.com/polca/",
+    "url": "https://www.123hon.com/polca/",
+    "adapter": "hifumi"
+  },
+  {
+    "id": "fuz",
+    "name": "COMIC FUZ（ニコニコFUZ）",
+    "publisher": "芳文社",
+    "label": "FUZ",
+    "home": "https://comic-fuz.com/",
+    "url": "https://manga.nicovideo.jp/rss/manga/official/nicofuz",
+    "adapter": "nico_rss",
+    "link_hosts": [
+      "manga.nicovideo.jp"
+    ]
+  }
+]

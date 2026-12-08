@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="出版社や配信サイトのWeb漫画更新を、日付・作品名・配信元から探せるコミック日報。">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f3f7f6">
+  <title>コミック日報 | Web漫画の新着一覧</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">新着一覧に移動</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#updates" aria-label="コミック日報 新着">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 7.2c-2-1.9-5.1-2.5-8.5-2v12.2c3.4-.5 6.5.1 8.5 2 2-1.9 5.1-2.5 8.5-2V5.2c-3.4-.5-6.5.1-8.5 2Zm0 0v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>コミック<span class="brand-accent">日報</span></span>
+      </a>
+      <nav class="topnav" aria-label="メインメニュー">
+        <a href="#updates" data-nav="updates" aria-current="page">新着</a>
+        <a href="#sources" data-nav="sources">配信サイト</a>
+        <a href="#saved" data-nav="saved">保存<span id="saved-count" class="nav-count" hidden></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <div id="updates-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-art" src="./assets/hero.webp" alt="" width="1200" height="800" fetchpriority="high">
+        <div class="hero-copy">
+          <div class="hero-date"><span>更新日</span> <time id="hero-date"></time></div>
+          <h1 id="hero-title">Web漫画の新着を、<br>ひとまとめ。</h1>
+          <p>配信サイトを横断して、最新話や新連載をチェック。</p>
+        </div>
+      </section>
+
+      <div class="overview" aria-label="収集状況">
+        <div class="overview-item">
+          <span class="overview-label">最新日のお知らせ</span>
+          <strong id="latest-count">—</strong><span class="overview-unit">件</span>
+        </div>
+        <div class="overview-item">
+          <span class="overview-label">収集対象</span>
+          <strong id="source-count">—</strong><span class="overview-unit">サイト</span>
+        </div>
+        <div class="overview-item overview-timestamp">
+          <span class="overview-label">最終収集</span>
+          <time id="last-update">—</time>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <section class="feed" aria-labelledby="feed-heading">
+          <div class="section-title">
+            <h2 id="feed-heading">新着エピソード</h2>
+            <span id="result-count" class="result-count" role="status"></span>
+          </div>
+          <form id="filters" class="filters" role="search">
+            <label class="search-field">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.9" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="sr-only">作品名・話数・配信サイトで検索</span>
+              <input id="query" type="search" placeholder="作品名・話数・配信サイトで検索" autocomplete="off">
+            </label>
+            <label class="select-field">
+              <span class="sr-only">掲載日</span>
+              <select id="date-filter"><option value="">すべての日付</option></select>
+            </label>
+          </form>
+          <div class="feed-toolbar">
+            <div class="filter-tabs" aria-label="エピソードの種類">
+              <button class="filter-tab" type="button" data-kind="all" aria-pressed="true">すべて</button>
+              <button class="filter-tab" type="button" data-kind="first" aria-pressed="false">第1話・新連載</button>
+              <button class="filter-tab" type="button" data-kind="oneshot" aria-pressed="false">読み切り</button>
+            </div>
+            <button id="clear-source" class="source-chip" type="button" hidden></button>
+          </div>
+          <div id="updates-list"><p class="empty">新着データを読み込んでいます…</p></div>
+          <div class="more-row"><button class="outline-button" id="load-more" type="button" hidden>さらに表示</button></div>
+        </section>
+
+        <aside class="sidebar" aria-labelledby="sidebar-title">
+          <section class="source-panel">
+            <div class="panel-title">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 6.5h.1M11 6.5h.1M7 13h5m-5 3h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <h2 id="sidebar-title">配信サイトで絞り込む</h2>
+            </div>
+            <label class="select-field sidebar-select">
+              <span class="sr-only">配信サイトを選択</span>
+              <select id="source-filter"><option value="">すべての配信サイト</option></select>
+            </label>
+            <ul id="source-shortcuts" class="source-shortcuts"></ul>
+            <a class="directory-link" href="#sources">配信サイト一覧を見る</a>
+          </section>
+          <section class="about-panel" aria-labelledby="about-heading">
+            <h2 id="about-heading">掲載情報について</h2>
+            <p>各配信元のRSSや公開更新一覧をもとに集計しています。閲覧条件や公開期限はリンク先でご確認ください。</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <section id="sources-view" class="subpage" aria-labelledby="sources-heading" hidden>
+      <h1 id="sources-heading" tabindex="-1">配信サイト一覧</h1>
+      <p>配信サイトごとの新着と、直近の収集状況を確認できます。</p>
+      <label class="search-field directory-search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.9" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="sr-only">配信サイト・出版社で検索</span>
+        <input id="directory-query" type="search" placeholder="配信サイト・出版社で検索" autocomplete="off">
+      </label>
+      <div id="sources-list" class="directory-grid"></div>
+    </section>
+
+    <section id="saved-view" class="subpage" aria-labelledby="saved-heading" hidden>
+      <h1 id="saved-heading" tabindex="-1">保存済み</h1>
+      <p>保存したエピソードはこのブラウザーから確認できます。</p>
+      <div id="saved-list"></div>
+    </section>
+    <noscript><p class="empty">新着の表示にはJavaScriptを有効にしてください。</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="#updates" class="footer-brand">コミック日報</a>
+      <span>日付は日本時間（JST）</span>
+    </div>
+  </footer>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <template id="bookmark-icon">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-3.7-5.5 3.7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+  </template>
+  <template id="external-icon">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m8-1v6H5V6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </template>
+</body>
+</html>
