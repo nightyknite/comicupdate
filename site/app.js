@@ -72,6 +72,24 @@ function sourceIcon(source) {
   return icon;
 }
 
+function episodeThumbnail(item, source) {
+  const frame = node("span", "episode-thumbnail");
+  frame.append(sourceIcon(source));
+  const thumbnail = safeLink(item.thumbnail);
+  if (thumbnail) {
+    const image = node("img");
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.referrerPolicy = "no-referrer";
+    image.addEventListener("load", () => image.classList.add("loaded"), { once: true });
+    image.addEventListener("error", () => image.remove(), { once: true });
+    frame.append(image);
+    image.src = thumbnail;
+  }
+  return frame;
+}
+
 function updateSavedCount() {
   const count = byId("saved-count");
   count.hidden = saved.size === 0;
@@ -128,7 +146,7 @@ function episodeRow(item) {
   const kinds = { first: "第1話・新連載", oneshot: "読み切り" };
   if (kinds[item.kind]) meta.append(node("span", "kind-label", kinds[item.kind]));
   main.append(title, meta);
-  link.append(sourceIcon(source), main, byId("external-icon").content.cloneNode(true));
+  link.append(episodeThumbnail(item, source), main, byId("external-icon").content.cloneNode(true));
   const bookmark = node("button", "bookmark-button");
   bookmark.type = "button";
   bookmark.append(byId("bookmark-icon").content.cloneNode(true));
@@ -164,13 +182,14 @@ function renderGroups(output, entries, emptyMessage) {
 }
 
 function uniqueEpisodes(entries) {
-  const keys = new Set();
-  return entries.filter((item) => {
+  const groups = new Map();
+  for (const item of entries) {
     const key = `${item.date}|${item.url}|${item.seriesOnly ? item.episode : ""}`;
-    if (keys.has(key)) return false;
-    keys.add(key);
-    return true;
-  });
+    const first = groups.get(key);
+    if (!first) groups.set(key, item);
+    else if (!first.thumbnail && item.thumbnail) groups.set(key, { ...first, thumbnail: item.thumbnail });
+  }
+  return [...groups.values()];
 }
 
 function filteredItems() {
@@ -209,7 +228,9 @@ function renderFeed(reset = true) {
 }
 
 function renderSaved() {
-  const entries = [...saved.values()].sort((a, b) => b.date.localeCompare(a.date));
+  const current = new Map(items.map((item) => [item.id, item]));
+  const entries = [...saved.values()].map((item) => current.get(item.id) || item)
+    .sort((a, b) => b.date.localeCompare(a.date));
   renderGroups(byId("saved-list"), entries, "保存した更新はここに表示されます。新着一覧のしおりボタンから保存できます。");
 }
 
@@ -336,6 +357,7 @@ async function start() {
     loaded = true;
     renderFeed();
     if (!byId("sources-view").hidden) renderDirectory();
+    if (!byId("saved-view").hidden) renderSaved();
   } catch {
     failed = true;
     byId("updates-list").replaceChildren(node("p", "empty", "新着データを読み込めませんでした。時間をおいて再読み込みしてください。"));

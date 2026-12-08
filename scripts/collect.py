@@ -25,6 +25,17 @@ USER_AGENT = "ComicNippo/1.0"
 MAX_BYTES = 5_000_000
 HISTORY_DAYS = 30
 NON_EPISODES = {"更新スケジュール", "お知らせ", "連載作品一覧"}
+THUMBNAIL_CDNS = {
+    "alphapolis": {"cdn-image.alphapolis.co.jp"},
+    "bunch": {"cdn-scissors.gigaviewer.com"},
+    "comichi": {"cdn-public.comici.jp"},
+    "kadokomi": {"cdn.comic-walker.com"},
+    "magapoke": {"mgpk-cdn.magazinepocket.com"},
+    "morning": {"cdn-img.comic-days.com"},
+    "nico_rss": {"deliver.cdn.nicomanga.jp"},
+    "sofa": {"cdn-scissors.gigaviewer.com"},
+    "yanmaga": {"eh96lnrmau.user-space.cdn.idcfcloud.net"},
+}
 
 
 def read_url(url, max_bytes=MAX_BYTES):
@@ -103,7 +114,14 @@ def next_page(html):
     return json.loads(script.string)["props"]["pageProps"]
 
 
-def rss(data, source, _now):
+def image_src(parent, selector="img"):
+    image = parent.select_one(selector)
+    if image is not None:
+        return image.get("data-src") or image.get("src")
+    return None
+
+
+def rss(data, _source, _now):
     root = ElementTree.fromstring(data)
     if root.tag.rsplit("}", 1)[-1] != "rss" or root.find("channel") is None:
         raise ValueError("RSS channel not found")
@@ -120,7 +138,9 @@ def rss(data, source, _now):
             continue
         published = iso_time(item.findtext("pubDate"))
         if published:
-            yield dict(title=title, episode=episode, url=url, when=published)
+            thumbnail = next((node.get("url") for node in item.findall("enclosure")
+                              if node.get("type", "").startswith("image/")), None)
+            yield dict(title=title, episode=episode, url=url, when=published, thumbnail=thumbnail)
 
 
 def comichi(html, _source, now):
@@ -131,8 +151,9 @@ def comichi(html, _source, now):
     for anchor in cards:
         heading = anchor.select_one(".home-series-tile-item-h")
         if heading is not None:
+            card = anchor.find_parent("li", class_="home-series-tile-item")
             yield dict(title=heading.get_text(strip=True), episode="", url=anchor["href"],
-                       when=today, series_only=True)
+                       when=today, series_only=True, thumbnail=image_src(card) if card else None)
 
 
 def kadokomi(html, _source, _now):
@@ -151,7 +172,7 @@ def kadokomi(html, _source, _now):
             if work.get("isNewSerialization") and kind == "regular":
                 kind = "first"
             yield dict(title=work["title"], episode=episode["title"], url=link,
-                       when=iso_time(work["latestUpdateDate"]), kind=kind)
+                       when=iso_time(work["latestUpdateDate"]), kind=kind, thumbnail=work.get("thumbnail"))
         return
     raise ValueError("new series list not found")
 
@@ -164,7 +185,8 @@ def magapoke(html, _source, now):
     for anchor in html.select(".p-index-update a.c-comic-item[href]"):
         title = anchor.select_one(".c-comic-item__ttl")
         if title and re.fullmatch(r"/title/\d+/episode/\d+", anchor["href"]):
-            yield dict(title=title.get_text(strip=True), episode="", url=anchor["href"], when=day)
+            yield dict(title=title.get_text(strip=True), episode="", url=anchor["href"], when=day,
+                       thumbnail=image_src(anchor, ".c-comic-item__thumb img"))
 
 
 def corona(html, _source, _now):
@@ -193,7 +215,8 @@ def bunch(html, _source, now):
     for anchor in html.select("a.gtm-top-thisweek-updated-item[data-series-title][data-episode-title]"):
         oneshot = anchor.select_one('img[alt="読切"]')
         yield dict(title=anchor["data-series-title"], episode=anchor["data-episode-title"],
-                   url=anchor["href"], when=day, kind="oneshot" if oneshot else None)
+                   url=anchor["href"], when=day, kind="oneshot" if oneshot else None,
+                   thumbnail=image_src(anchor, 'img[src*="cdn-scissors.gigaviewer.com"]'))
 
 
 def sofa(html, _source, now):
@@ -206,7 +229,7 @@ def sofa(html, _source, now):
         episode = anchor.select_one(".episode-title")
         if episode:
             yield dict(title=title["alt"], episode=episode.get_text(strip=True),
-                       url=anchor["href"], when=day)
+                       url=anchor["href"], when=day, thumbnail=title.get("data-src"))
 
 
 def morning(html, _source, _now):
@@ -222,7 +245,9 @@ def morning(html, _source, _now):
             episode = state[reference["__ref"]]
             series = state[episode["series"]["__ref"]]
             yield dict(title=series["title"], episode=episode["title"],
-                       url=episode["permalink"], when=since.astimezone(JST).date())
+                       url=episode["permalink"], when=since.astimezone(JST).date(),
+                       thumbnail=series.get('subThumbnailUri({"type":"HORIZONTAL_WITH_LOGO"})')
+                       or series.get("thumbnailUri"))
 
 
 def nico_rss(data, _source, _now):
@@ -234,19 +259,21 @@ def nico_rss(data, _source, _now):
         url = item.findtext("link")
         if title and url and re.fullmatch(r"/watch/mg\d+", urlsplit(url).path):
             yield dict(title=title, episode=item.findtext("{*}episode_title"), url=url,
-                       when=iso_time(item.findtext("pubDate")))
+                       when=iso_time(item.findtext("pubDate")), thumbnail=item.findtext("{*}comic_square_visual"))
 
 
 def firecross(html, _source, _now):
     title = html.find("h3", string=lambda text: text and text.strip() == "マンガ")
-    listings = title.parent.find_next_sibling("div", class_="ebookSeriesList")
+    listings = title.parent.find_next_sibling("div", class_="ebookSeriesList") if title else None
+    if listings is None:
+        raise ValueError("comic updates list not found")
     for card in listings.select(".seriesList_item"):
         anchor = card.select_one("a.seriesList_itemTitle_single")
         value = card.select_one(".book-meta-value")
         if anchor and value:
             day = date(*map(int, value.get_text(strip=True).split(".")))
             yield dict(title=anchor.get_text(strip=True), episode="", url=anchor["href"],
-                       when=day, series_only=True)
+                       when=day, series_only=True, thumbnail=image_src(card, "img.series-list-img"))
 
 
 def hifumi(html, _source, _now):
@@ -260,7 +287,8 @@ def hifumi(html, _source, _now):
         chapter = re.fullmatch(r"(.+?)\s*((?:第\s*)?\d+\s*話.*)", heading.get_text(strip=True))
         if day and chapter and "告知" not in chapter[2]:
             yield dict(title=chapter[1], episode=chapter[2], url=anchor["href"],
-                       when=date(*map(int, day.groups())), series_only=True)
+                       when=date(*map(int, day.groups())), series_only=True,
+                       thumbnail=image_src(anchor))
 
 
 def alphapolis(html, _source, now):
@@ -272,8 +300,9 @@ def alphapolis(html, _source, now):
         title = card.select_one(".manga-info .title")
         if anchor and published and title:
             day = date_in_heading(published.get_text(strip=True), now)
+            panel = card.select_one(".panel[data-bg]")
             yield dict(title=title.get_text(strip=True), episode="", url=anchor["href"],
-                       when=day, series_only=True)
+                       when=day, series_only=True, thumbnail=panel["data-bg"] if panel else None)
 
 
 def souffle(html, _source, _now):
@@ -286,7 +315,7 @@ def souffle(html, _source, _now):
         dated = re.search(r"-(\d{4})(\d{2})(\d{2})/?$", urlsplit(heading["href"]).path)
         if title and dated:
             yield dict(title=title[1], episode=chapter.get_text(strip=True), url=heading["href"],
-                       when=date(*map(int, dated.groups())))
+                       when=date(*map(int, dated.groups())), thumbnail=image_src(card, "img.sp-image"))
 
 
 def yanmaga(html, _source, now):
@@ -297,7 +326,7 @@ def yanmaga(html, _source, now):
         title = anchor.select_one(".mod-book-title")
         if title:
             yield dict(title=title.get_text(strip=True), episode="", url=anchor["href"],
-                       when=today, series_only=True)
+                       when=today, series_only=True, thumbnail=image_src(anchor))
 
 
 def bigcomics(html, _source, now):
@@ -308,7 +337,7 @@ def bigcomics(html, _source, now):
         anchor = card.select_one('a[href$="/new"]:has(.home-series-tile-item-h)')
         if anchor:
             yield dict(title=anchor.get_text(strip=True), episode="", url=anchor["href"],
-                       when=today, series_only=True)
+                       when=today, series_only=True, thumbnail=image_src(card))
 
 
 ADAPTERS = {
@@ -317,6 +346,32 @@ ADAPTERS = {
     "nico_rss": nico_rss, "firecross": firecross, "hifumi": hifumi,
     "alphapolis": alphapolis, "souffle": souffle, "yanmaga": yanmaga, "bigcomics": bigcomics,
 }
+
+
+def public_thumbnail(source, value):
+    if not isinstance(value, str) or not value.strip() or len(value) > 1600:
+        return None
+    home_host = urlsplit(source["home"]).hostname
+    adapter = source["adapter"]
+    bare_host = home_host.removeprefix("www.")
+    hosts = {home_host, bare_host, *THUMBNAIL_CDNS.get(adapter, ())}
+    if adapter == "rss":
+        hosts.update(f"{prefix}.{host}" for prefix in ("cdn-img", "cdn-ak-img") for host in (home_host, bare_host))
+    if adapter in {"comichi", "bigcomics"}:
+        hosts.add(f"cdn-public.{bare_host}")
+    try:
+        url = urlsplit(urljoin(source["home"], value.strip()))
+        if url.scheme != "https" or url.hostname not in hosts or url.username or url.password or url.port is not None:
+            return None
+    except ValueError:
+        return None
+    # Do not publish credentials or short-lived signed image links in the snapshot.
+    parameters = {key.lower() for key, _ in parse_qsl(url.query, keep_blank_values=True)}
+    if any(key.startswith(("x-amz-", "x-goog-")) for key in parameters):
+        return None
+    if parameters & {"expires", "expiry", "token", "access_token", "signature", "policy", "key-pair-id"}:
+        return None
+    return urlunsplit((url.scheme, url.netloc, url.path, url.query, "")) if url.path not in ("", "/") else None
 
 
 def make_entry(source, row, now):
@@ -350,6 +405,9 @@ def make_entry(source, row, now):
         item["seriesOnly"] = True
     if isinstance(when, datetime):
         item["publishedAt"] = when.isoformat(timespec="seconds")
+    thumbnail = public_thumbnail(source, row.get("thumbnail"))
+    if thumbnail:
+        item["thumbnail"] = thumbnail
     return item
 
 

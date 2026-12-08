@@ -80,6 +80,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .source-icon[data-tone="1"] { background: #e6effa; color: #1f5670; }
 .source-icon[data-tone="2"] { background: #eee9f8; color: #544177; }
 .source-icon[data-tone="3"] { background: #faefd9; color: #654819; }
+.episode-thumbnail { position: relative; display: grid; overflow: hidden; width: 90px; height: 58px; border-radius: 8px; }
+.episode-thumbnail .source-icon { width: 100%; height: 100%; }
+.episode-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #e7efed; opacity: 0; }
+.episode-thumbnail img.loaded { opacity: 1; }
 .episode-main { min-width: 0; }
 .episode-title { display: block; font-weight: 790; line-height: 1.5; font-size: 1rem; overflow-wrap: anywhere; }
 .episode-link:hover .episode-title { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
@@ -165,7 +169,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .select-field select { padding-right: 27px; }
   .select-field::after { right: 11px; }
   .episode-link { gap: 7px; padding: 8px; }
-  .episode-link .source-icon { width: 39px; height: 41px; font-size: .5625rem; }
+  .episode-thumbnail { width: 64px; height: 47px; }
+  .episode-thumbnail .source-icon { font-size: .5625rem; }
   .episode-link > svg { width: 13px; }
   .episode-meta { font-size: .8125rem; }
   .bookmark-button { margin-right: 4px; width: 34px; }
