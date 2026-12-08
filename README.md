@@ -49,6 +49,13 @@ flowchart LR
 - **一部の配信元が取得できない場合**も、過去に取得した直近30日分のデータを引き継いで公開します。全配信元が取得できない場合は、前回の公開データを保持します。
 - **手動で更新する**場合は、Actionsの **Collect comics and publish Pages → Run workflow** から既定ブランチを選びます。[実行履歴](https://github.com/nightyknite/comicupdate/actions/workflows/update-pages.yml)
 
+<details>
+<summary>初回公開時の自動収集結果</summary>
+
+2026年12月8日のGitHub Actionsからの収集では、55のうち32の配信元で新着を取得しました。残り23のうち21はHTTP 403を返し、2は想定する更新欄を確認できませんでした。これらの配信元は手元で取得したデータを引き継いで表示しています。直近の結果は配信サイト一覧で確認できます。[配信サイト一覧](https://nightyknite.github.io/comicupdate/#sources) · [初回公開の実行結果](https://github.com/nightyknite/comicupdate/actions/runs/48049446447)
+
+</details>
+
 ## ローカルで動かす
 
 Python 3.12を使用します。表示だけなら追加パッケージは不要です。
