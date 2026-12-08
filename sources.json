@@ -1,5 +1,14 @@
 [
   {
+    "id": "yawaspi",
+    "name": "やわらかスピリッツ",
+    "publisher": "小学館",
+    "label": "やわスピ",
+    "home": "https://yawaspi.com/",
+    "url": "https://yawaspi.com/",
+    "adapter": "yawaspi"
+  },
+  {
     "id": "jump",
     "name": "少年ジャンプ＋",
     "publisher": "集英社",

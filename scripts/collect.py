@@ -340,11 +340,32 @@ def bigcomics(html, _source, now):
                        when=today, series_only=True, thumbnail=image_src(card))
 
 
+def yawaspi(html, _source, _now):
+    thumbnails = {
+        urlsplit(card["href"]).path.removesuffix("/index.html").rstrip("/"): image_src(card)
+        for card in html.select(".newrelease a[href]:has(img)")
+    }
+    for anchor in html.select(".newrelease__info a[href]:has(dt):has(dd)"):
+        notice = anchor.select_one("dd").get_text(" ", strip=True)
+        match = re.fullmatch(r"『(.+)』(.+?)を更新しました[。.]?", notice)
+        if not match:
+            continue
+        title, description = match.groups()
+        episode = re.search(r"第\s*[0-9０-９]+\s*話[^、。]*|(?:読み切り|読切|よみきり)", description)
+        if not episode:
+            continue
+        day = datetime.strptime(anchor.select_one("dt").get_text(strip=True), "%Y/%m/%d").date()
+        href = anchor["href"]
+        yield dict(title=title, episode=episode.group(), url=href, when=day,
+                   series_only=True, thumbnail=thumbnails.get(urlsplit(href).path.rstrip("/")))
+
+
 ADAPTERS = {
     "rss": rss, "comichi": comichi, "kadokomi": kadokomi, "magapoke": magapoke,
     "corona": corona, "gangan": gangan, "bunch": bunch, "sofa": sofa, "morning": morning,
     "nico_rss": nico_rss, "firecross": firecross, "hifumi": hifumi,
     "alphapolis": alphapolis, "souffle": souffle, "yanmaga": yanmaga, "bigcomics": bigcomics,
+    "yawaspi": yawaspi,
 }
 
 
