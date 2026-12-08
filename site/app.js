@@ -11,6 +11,10 @@ const shortDate = new Intl.DateTimeFormat("ja-JP", {
 const clock = new Intl.DateTimeFormat("ja-JP", {
   hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Tokyo",
 });
+const successDate = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
+  hourCycle: "h23", timeZone: "Asia/Tokyo",
+});
 const storageKey = "comic-nippo:saved:v1";
 const pageSize = 36;
 const sources = new Map();
@@ -259,9 +263,19 @@ function renderDirectory() {
     const body = node("div");
     body.append(node("h2", "", source.name), node("p", "", source.publisher));
     const count = sourceCounts.get(source.id) || 0;
-    const details = node("p", "source-status", `${statusLabels[source.status]} · ${number.format(count)}件`);
+    const details = node("p", "source-status", `${statusLabels[source.status]} · 掲載中 ${number.format(count)}件`);
     details.dataset.status = source.status;
     body.append(details);
+    const lastSuccess = node("p", "source-last-success", "最終成功：");
+    const timestamp = Date.parse(source.lastSuccess);
+    if (Number.isFinite(timestamp)) {
+      const time = node("time", "", `${successDate.format(timestamp)} JST`);
+      time.dateTime = source.lastSuccess;
+      lastSuccess.append(time);
+    } else {
+      lastSuccess.append("記録なし");
+    }
+    body.append(lastSuccess);
     const actions = node("div", "directory-actions");
     if (count) {
       const browse = node("button", "", "新着を表示");
@@ -335,6 +349,9 @@ function populate(data) {
   }
   byId("latest-count").textContent = number.format(uniqueEpisodes(items.filter((item) => item.date === newestDay)).length);
   byId("source-count").textContent = number.format(sources.size);
+  byId("success-count").textContent = number.format(data.sources.filter(
+    (source) => source.status === "ok" || source.status === "empty"
+  ).length);
   const updated = new Date(data.updatedAt);
   byId("last-update").dateTime = data.updatedAt;
   byId("last-update").textContent = `${shortDate.format(updated)} ${clock.format(updated)} JST`;

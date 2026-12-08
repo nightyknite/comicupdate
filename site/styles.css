@@ -121,6 +121,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .directory-card p { margin: 0; font-size: .875rem; }
 .directory-card .source-status { margin-top: 6px; font-size: .8125rem; font-weight: 750; }
 .source-status[data-status="error"] { color: #9a4331; }
+.directory-card .source-last-success { margin-top: 3px; font-size: .8125rem; color: var(--muted); }
 .directory-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 17px; align-items: center; }
 .directory-actions button { border: none; background: var(--tint); color: var(--teal-dark); border-radius: 7px; padding: 6px 11px; font-size: .875rem; font-weight: 750; }
 .directory-actions a { display: inline-flex; align-items: center; gap: 4px; color: var(--teal-dark); text-decoration: none; font-size: .875rem; }
