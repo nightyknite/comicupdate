@@ -82,8 +82,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .source-icon[data-tone="3"] { background: #faefd9; color: #654819; }
 .episode-thumbnail { position: relative; display: grid; overflow: hidden; width: 90px; height: 58px; border-radius: 8px; }
 .episode-thumbnail .source-icon { width: 100%; height: 100%; }
-.episode-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #e7efed; opacity: 0; }
-.episode-thumbnail img.loaded { opacity: 1; }
+.episode-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #e7efed; }
 .episode-main { min-width: 0; }
 .episode-title { display: block; font-weight: 790; line-height: 1.5; font-size: 1rem; overflow-wrap: anywhere; }
 .episode-link:hover .episode-title { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }

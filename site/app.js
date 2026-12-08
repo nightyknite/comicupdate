@@ -72,17 +72,16 @@ function sourceIcon(source) {
   return icon;
 }
 
-function episodeThumbnail(item, source) {
+function episodeThumbnail(item, source, eager) {
   const frame = node("span", "episode-thumbnail");
   frame.append(sourceIcon(source));
   const thumbnail = safeLink(item.thumbnail);
   if (thumbnail) {
     const image = node("img");
     image.alt = "";
-    image.loading = "lazy";
+    image.loading = eager ? "eager" : "lazy";
     image.decoding = "async";
     image.referrerPolicy = "no-referrer";
-    image.addEventListener("load", () => image.classList.add("loaded"), { once: true });
     image.addEventListener("error", () => image.remove(), { once: true });
     frame.append(image);
     image.src = thumbnail;
@@ -128,7 +127,7 @@ function toggleSaved(item, source, button) {
   }
 }
 
-function episodeRow(item) {
+function episodeRow(item, eager) {
   const source = sources.get(item.source) || item.sourceInfo;
   const row = node("li", "episode-row");
   const link = externalLink(item.url, "episode-link");
@@ -146,7 +145,7 @@ function episodeRow(item) {
   const kinds = { first: "第1話・新連載", oneshot: "読み切り" };
   if (kinds[item.kind]) meta.append(node("span", "kind-label", kinds[item.kind]));
   main.append(title, meta);
-  link.append(episodeThumbnail(item, source), main, byId("external-icon").content.cloneNode(true));
+  link.append(episodeThumbnail(item, source, eager), main, byId("external-icon").content.cloneNode(true));
   const bookmark = node("button", "bookmark-button");
   bookmark.type = "button";
   bookmark.append(byId("bookmark-icon").content.cloneNode(true));
@@ -167,6 +166,7 @@ function renderGroups(output, entries, emptyMessage) {
     return;
   }
   const sections = document.createDocumentFragment();
+  let rowIndex = 0;
   for (const [day, list] of groups) {
     const section = node("section", "day-group");
     const heading = node("h3", "day-title");
@@ -174,7 +174,7 @@ function renderGroups(output, entries, emptyMessage) {
     time.dateTime = day;
     heading.append(time);
     const rows = node("ul", "episode-list");
-    rows.append(...list.map(episodeRow));
+    rows.append(...list.map((item) => episodeRow(item, rowIndex++ < 8)));
     section.append(heading, rows);
     sections.append(section);
   }
@@ -351,7 +351,7 @@ async function start() {
   updateSavedCount();
   showPage();
   try {
-    const response = await fetch("./data/updates.json");
+    const response = await fetch(document.body.dataset.updates || "./data/updates.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(response.statusText);
     populate(await response.json());
     loaded = true;

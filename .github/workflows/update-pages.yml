@@ -36,6 +36,20 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update comic listings'
             git push origin "HEAD:${GITHUB_REF}"
           fi
+      - name: Version the published assets and data
+        run: |
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+
+          site = Path("site")
+          index = site / "index.html"
+          page = index.read_text(encoding="utf-8")
+          for path in ("styles.css", "app.js", "data/updates.json"):
+              version = sha256((site / path).read_bytes()).hexdigest()[:12]
+              page = page.replace(f'"./{path}"', f'"./{path}?v={version}"')
+          index.write_text(page, encoding="utf-8")
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
