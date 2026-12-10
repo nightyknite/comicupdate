@@ -1,0 +1,18 @@
+name: 配信区分の確認候補
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Monday 14:27 JST
+    - cron: "27 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Summarize candidate titles
+        run: python3 scripts/serialization_candidates.py >> "$GITHUB_STEP_SUMMARY"

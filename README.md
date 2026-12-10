@@ -45,6 +45,7 @@ flowchart LR
 ```
 
 - **収集開始時刻**は毎日 **12:17（日本時間）** です。収集後にサイトへ反映されます。GitHub Actionsの混雑などで実行が遅れることがあります。
+- **配信区分の確認候補**は毎週月曜 **14:27（日本時間）** に集計します。[GitHub Actionsの実行結果](https://github.com/nightyknite/comicupdate/actions/workflows/serialization-review.yml)の Summary に、複数の配信元に掲載された作品と確認用リンクが表示されます。公式情報を確認した区分は `serialization.json` に登録します。
 - **掲載する情報**は作品名、話名、更新日、配信元、公式リンクです。サムネイルは配信元のRSSや公開更新一覧に画像URLがある場合に、配信元から直接読み込みます。画像がない場合や取得できない場合は配信元のアイコンを表示します。
 - **一部の配信元が取得できない場合**も、過去に取得した直近30日分のデータを引き継いで公開します。全配信元が取得できない場合は、前回の公開データを保持します。
 - **手動で更新する**場合は、Actionsの **Collect comics and publish Pages → Run workflow** から既定ブランチを選びます。[実行履歴](https://github.com/nightyknite/comicupdate/actions/workflows/update-pages.yml)
