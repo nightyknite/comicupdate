@@ -72,6 +72,15 @@
             </label>
           </form>
           <div class="feed-toolbar">
+            <label class="select-field">
+              <span class="sr-only">配信区分</span>
+              <select id="serialization-filter">
+                <option value="">すべての配信区分</option>
+                <option value="original">連載元のみ</option>
+                <option value="secondary">他サイト配信のみ</option>
+                <option value="unknown">未確認のみ</option>
+              </select>
+            </label>
             <div class="filter-tabs" aria-label="エピソードの種類">
               <button class="filter-tab" type="button" data-kind="all" aria-pressed="true">すべて</button>
               <button class="filter-tab" type="button" data-kind="first" aria-pressed="false">第1話・新連載</button>

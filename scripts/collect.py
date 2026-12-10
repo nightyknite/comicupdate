@@ -456,6 +456,20 @@ def write_snapshot(path, snapshot):
     temporary.replace(path)
 
 
+def apply_serialization(items, registrations):
+    by_work = {
+        (clean(work["title"]), source): (role, work["origin"])
+        for work in registrations
+        for source, role in work["sources"].items()
+    }
+    for item in items:
+        item.pop("serialization", None)
+        item.pop("serializationOrigin", None)
+        match = by_work.get((clean(item["title"]), item["source"]))
+        if match:
+            item["serialization"], item["serializationOrigin"] = match
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "site/data/updates.json")
@@ -490,6 +504,8 @@ def main():
     items = sorted(retained.values(), key=lambda item: (
         item["date"], item.get("publishedAt", ""), item["id"],
     ), reverse=True)
+    registrations = json.loads((ROOT / "serialization.json").read_text(encoding="utf-8"))
+    apply_serialization(items, registrations)
     write_snapshot(args.output, {"updatedAt": checked, "sources": results, "items": items})
     print(f"{succeeded}/{len(sources)} sources checked; {len(items)} updates saved.")
 

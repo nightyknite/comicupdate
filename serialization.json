@@ -1,0 +1,20 @@
+[
+  {
+    "title": "ラーメン赤猫",
+    "origin": "少年ジャンプ＋",
+    "reference": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-883279-1",
+    "sources": {"jump": "original"}
+  },
+  {
+    "title": "昴と彗星",
+    "origin": "週刊ヤングマガジン",
+    "reference": "https://magazine.yanmaga.jp/c/Subaru_and_Subaru",
+    "sources": {"yanmaga": "original", "days": "secondary"}
+  },
+  {
+    "title": "今夜もシリアルキラーと待ち合わせ",
+    "origin": "good!アフタヌーン",
+    "reference": "https://afternoon.kodansha.co.jp/c/konyamoserial/",
+    "sources": {"days": "secondary", "magapoke": "secondary"}
+  }
+]

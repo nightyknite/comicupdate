@@ -148,6 +148,14 @@ function episodeRow(item, eager) {
   }
   const kinds = { first: "第1話・新連載", oneshot: "読み切り" };
   if (kinds[item.kind]) meta.append(node("span", "kind-label", kinds[item.kind]));
+  const role = item.serialization || "unknown";
+  const roleLabel = {
+    original: "連載元", secondary: "他サイト配信", unknown: "配信区分未確認",
+  }[role];
+  meta.append(node("span", role === "unknown" ? "" : "kind-label", roleLabel));
+  if (item.serializationOrigin && item.serializationOrigin !== source.name) {
+    meta.append(node("span", "", `連載媒体：${item.serializationOrigin}`));
+  }
   main.append(title, meta);
   link.append(episodeThumbnail(item, source, eager), main, byId("external-icon").content.cloneNode(true));
   const bookmark = node("button", "bookmark-button");
@@ -200,10 +208,12 @@ function filteredItems() {
   const query = byId("query").value;
   const sourceId = byId("source-filter").value;
   const date = byId("date-filter").value;
+  const serialization = byId("serialization-filter").value;
   return uniqueEpisodes(items.filter((item) => {
     const source = sources.get(item.source);
     return (!sourceId || item.source === sourceId) && (!date || item.date === date)
       && (kind === "all" || item.kind === kind)
+      && (!serialization || (item.serialization || "unknown") === serialization)
       && matches(`${item.title} ${item.episode} ${source.name} ${source.publisher}`, query);
   }));
 }
@@ -242,6 +252,7 @@ function showSource(id) {
   byId("source-filter").value = id;
   byId("query").value = "";
   byId("date-filter").value = "";
+  byId("serialization-filter").value = "";
   setKind("all");
   if (location.hash !== "#updates") {
     history.pushState(null, "", "#updates");
@@ -386,6 +397,7 @@ byId("filters").addEventListener("submit", (event) => event.preventDefault());
 byId("query").addEventListener("input", () => renderFeed());
 byId("source-filter").addEventListener("change", () => renderFeed());
 byId("date-filter").addEventListener("change", () => renderFeed());
+byId("serialization-filter").addEventListener("change", () => renderFeed());
 byId("directory-query").addEventListener("input", renderDirectory);
 byId("clear-source").addEventListener("click", () => {
   byId("source-filter").value = "";
