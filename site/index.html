@@ -30,18 +30,9 @@
 
   <main class="wrap" id="main">
     <div id="updates-view">
-      <section class="hero" aria-labelledby="hero-title">
-        <img class="hero-art" src="./assets/hero.webp" alt="" width="1200" height="800" fetchpriority="high">
-        <div class="hero-copy">
-          <div class="hero-date"><span>更新日</span> <time id="hero-date"></time></div>
-          <h1 id="hero-title">Web漫画の新着を、<br>ひとまとめ。</h1>
-          <p>配信サイトを横断して、最新話や新連載をチェック。</p>
-        </div>
-      </section>
-
       <div class="overview" aria-label="収集状況">
         <div class="overview-item">
-          <span class="overview-label">最新日のお知らせ</span>
+          <span class="overview-label"><time id="latest-date">—</time>の新着</span>
           <strong id="latest-count">—</strong><span class="overview-unit">件</span>
         </div>
         <div class="overview-item">
@@ -57,7 +48,7 @@
       <div class="content-grid">
         <section class="feed" aria-labelledby="feed-heading">
           <div class="section-title">
-            <h2 id="feed-heading">新着エピソード</h2>
+            <h1 id="feed-heading">新着エピソード</h1>
             <span id="result-count" class="result-count" role="status"></span>
           </div>
           <form id="filters" class="filters" role="search">
@@ -70,23 +61,20 @@
               <span class="sr-only">掲載日</span>
               <select id="date-filter"><option value="">すべての日付</option></select>
             </label>
-          </form>
-          <div class="feed-toolbar">
             <label class="select-field">
-              <span class="sr-only">配信区分</span>
-              <select id="serialization-filter">
-                <option value="">すべての配信区分</option>
-                <option value="original">連載元のみ</option>
-                <option value="secondary">他サイト配信のみ</option>
-                <option value="unknown">未確認のみ</option>
-              </select>
+              <span class="sr-only">配信サイト</span>
+              <select id="source-filter"><option value="">全配信サイト</option></select>
             </label>
-            <div class="filter-tabs" aria-label="エピソードの種類">
-              <button class="filter-tab" type="button" data-kind="all" aria-pressed="true">すべて</button>
-              <button class="filter-tab" type="button" data-kind="first" aria-pressed="false">第1話・新連載</button>
-              <button class="filter-tab" type="button" data-kind="oneshot" aria-pressed="false">読み切り</button>
-            </div>
-            <button id="clear-source" class="source-chip" type="button" hidden></button>
+          </form>
+          <div class="filter-tabs" role="group" aria-label="エピソードの種類">
+            <button class="filter-tab" type="button" data-kind="all" aria-pressed="true">すべて</button>
+            <button class="filter-tab" type="button" data-kind="first" aria-pressed="false">第1話・新連載</button>
+            <button class="filter-tab" type="button" data-kind="oneshot" aria-pressed="false">読み切り</button>
+          </div>
+          <div id="filter-chips" class="filter-chips" role="group" aria-label="適用中の絞り込み" hidden>
+            <button class="filter-chip" type="button" data-clear-filter="query" hidden></button>
+            <button class="filter-chip" type="button" data-clear-filter="date-filter" hidden></button>
+            <button class="filter-chip" type="button" data-clear-filter="source-filter" hidden></button>
           </div>
           <div id="updates-list"><p class="empty">新着データを読み込んでいます…</p></div>
           <div class="more-row"><button class="outline-button" id="load-more" type="button" hidden>さらに表示</button></div>
@@ -96,12 +84,8 @@
           <section class="source-panel">
             <div class="panel-title">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 6.5h.1M11 6.5h.1M7 13h5m-5 3h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              <h2 id="sidebar-title">配信サイトで絞り込む</h2>
+              <h2 id="sidebar-title">配信サイト</h2>
             </div>
-            <label class="select-field sidebar-select">
-              <span class="sr-only">配信サイトを選択</span>
-              <select id="source-filter"><option value="">すべての配信サイト</option></select>
-            </label>
             <ul id="source-shortcuts" class="source-shortcuts"></ul>
             <a class="directory-link" href="#sources">配信サイト一覧を見る</a>
           </section>

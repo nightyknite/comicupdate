@@ -1,6 +1,7 @@
 "use strict";
 
 const byId = (id) => document.getElementById(id);
+const filterChips = document.querySelectorAll("[data-clear-filter]");
 const number = new Intl.NumberFormat("ja-JP");
 const longDate = new Intl.DateTimeFormat("ja-JP", {
   month: "long", day: "numeric", weekday: "short", timeZone: "Asia/Tokyo",
@@ -148,14 +149,6 @@ function episodeRow(item, eager) {
   }
   const kinds = { first: "第1話・新連載", oneshot: "読み切り" };
   if (kinds[item.kind]) meta.append(node("span", "kind-label", kinds[item.kind]));
-  const role = item.serialization || "unknown";
-  const roleLabel = {
-    original: "連載元", secondary: "他サイト配信", unknown: "配信区分未確認",
-  }[role];
-  meta.append(node("span", role === "unknown" ? "" : "kind-label", roleLabel));
-  if (item.serializationOrigin && item.serializationOrigin !== source.name) {
-    meta.append(node("span", "", `連載媒体：${item.serializationOrigin}`));
-  }
   main.append(title, meta);
   link.append(episodeThumbnail(item, source, eager), main, byId("external-icon").content.cloneNode(true));
   const bookmark = node("button", "bookmark-button");
@@ -208,12 +201,10 @@ function filteredItems() {
   const query = byId("query").value;
   const sourceId = byId("source-filter").value;
   const date = byId("date-filter").value;
-  const serialization = byId("serialization-filter").value;
   return uniqueEpisodes(items.filter((item) => {
     const source = sources.get(item.source);
     return (!sourceId || item.source === sourceId) && (!date || item.date === date)
       && (kind === "all" || item.kind === kind)
-      && (!serialization || (item.serialization || "unknown") === serialization)
       && matches(`${item.title} ${item.episode} ${source.name} ${source.publisher}`, query);
   }));
 }
@@ -226,19 +217,27 @@ function renderFeed(reset = true) {
   byId("result-count").textContent = shown < filtered.length
     ? `${number.format(filtered.length)}件中 ${number.format(shown)}件` : `${number.format(filtered.length)}件`;
   byId("load-more").hidden = shown >= filtered.length;
+  renderFilterChips();
   const sourceId = byId("source-filter").value;
-  const source = sources.get(sourceId);
-  const chip = byId("clear-source");
-  chip.hidden = !source;
-  if (source) {
-    chip.textContent = `${source.name} ×`;
-    chip.setAttribute("aria-label", `${source.name}の絞り込みを解除`);
-  }
   for (const button of byId("source-shortcuts").querySelectorAll("button")) {
     button.setAttribute("aria-pressed", button.dataset.source === sourceId);
   }
   renderGroups(byId("updates-list"), filtered.slice(0, shown),
     "条件に合う更新がありません。検索語や絞り込みを変更してください。");
+}
+
+function renderFilterChips() {
+  let hasActiveFilter = false;
+  for (const chip of filterChips) {
+    const control = byId(chip.dataset.clearFilter);
+    chip.hidden = !control.value.trim();
+    if (chip.hidden) continue;
+    const label = control.selectedOptions?.[0]?.textContent ?? `検索「${control.value.trim()}」`;
+    chip.textContent = `${label} ×`;
+    chip.setAttribute("aria-label", `${label}の絞り込みを解除`);
+    hasActiveFilter = true;
+  }
+  byId("filter-chips").hidden = !hasActiveFilter;
 }
 
 function renderSaved() {
@@ -252,7 +251,6 @@ function showSource(id) {
   byId("source-filter").value = id;
   byId("query").value = "";
   byId("date-filter").value = "";
-  byId("serialization-filter").value = "";
   setKind("all");
   if (location.hash !== "#updates") {
     history.pushState(null, "", "#updates");
@@ -353,10 +351,8 @@ function populate(data) {
   }
   const newestDay = dates[0];
   if (newestDay) {
-    byId("hero-date").dateTime = newestDay;
-    byId("hero-date").textContent = longDate.format(new Date(newestDay));
-  } else {
-    byId("hero-date").textContent = "—";
+    byId("latest-date").dateTime = newestDay;
+    byId("latest-date").textContent = shortDate.format(new Date(newestDay));
   }
   byId("latest-count").textContent = number.format(uniqueEpisodes(items.filter((item) => item.date === newestDay)).length);
   byId("source-count").textContent = number.format(sources.size);
@@ -397,13 +393,15 @@ byId("filters").addEventListener("submit", (event) => event.preventDefault());
 byId("query").addEventListener("input", () => renderFeed());
 byId("source-filter").addEventListener("change", () => renderFeed());
 byId("date-filter").addEventListener("change", () => renderFeed());
-byId("serialization-filter").addEventListener("change", () => renderFeed());
 byId("directory-query").addEventListener("input", renderDirectory);
-byId("clear-source").addEventListener("click", () => {
-  byId("source-filter").value = "";
-  renderFeed();
-  byId("source-filter").focus();
-});
+for (const chip of filterChips) {
+  chip.addEventListener("click", () => {
+    const control = byId(chip.dataset.clearFilter);
+    control.value = "";
+    renderFeed();
+    control.focus();
+  });
+}
 for (const button of document.querySelectorAll(".filter-tab")) {
   button.addEventListener("click", () => {
     setKind(button.dataset.kind);
